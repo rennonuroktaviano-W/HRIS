@@ -7,7 +7,7 @@ import { CalendarCheck, FileText, Home, UserRound } from "lucide-react";
 const items = [
   { href: "/home", label: "Home", icon: Home },
   { href: "/attendance", label: "Attendance", icon: CalendarCheck },
-  { href: "/leave", label: "Leave", icon: FileText },
+  { href: "/leave", label: "Request", icon: FileText },
   { href: "/profile", label: "Profile", icon: UserRound },
 ];
 
