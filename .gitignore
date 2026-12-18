@@ -1,0 +1,20 @@
+# File aturan pribadi - jangan pernah di-commit atau di-push
+Aturan Github.txt
+Prompt Explore AI.txt
+
+# Umum
+.DS_Store
+Thumbs.db
+*.log
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# Flutter / Dart
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
