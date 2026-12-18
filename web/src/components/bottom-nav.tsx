@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarCheck, FileText, Home, Menu } from "lucide-react";
+import { CalendarCheck, FileText, Home, UserRound } from "lucide-react";
 
 const items = [
   { href: "/home", label: "Home", icon: Home },
   { href: "/attendance", label: "Attendance", icon: CalendarCheck },
   { href: "/leave", label: "Leave", icon: FileText },
-  { href: "/more", label: "More", icon: Menu },
+  { href: "/profile", label: "Profile", icon: UserRound },
 ];
 
 export function BottomNav() {

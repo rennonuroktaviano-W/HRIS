@@ -19,7 +19,7 @@ const actions = [
   { href: "/chat", label: "HR Chat", icon: MessageSquare },
   { href: "/regulations", label: "Regulations", icon: BookOpen },
   { href: "/attendance", label: "Attendance", icon: CalendarCheck },
-  { href: "/more", label: "Profile", icon: UserRound },
+  { href: "/profile", label: "Profile", icon: UserRound },
 ];
 
 const VISIBLE_COUNT = 4;
