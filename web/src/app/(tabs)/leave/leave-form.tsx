@@ -81,7 +81,7 @@ export function LeaveForm() {
       {submitted && (
         <p
           role="status"
-          className="rounded-xl bg-success-soft px-4 py-3 text-xs font-medium text-success"
+          className="animate-fade-up rounded-xl bg-success-soft px-4 py-3 text-xs font-medium text-success"
         >
           Pengajuan cuti berhasil dikirim.
         </p>
@@ -89,7 +89,7 @@ export function LeaveForm() {
 
       <button
         type="submit"
-        className="h-12 w-full rounded-xl bg-brand text-sm font-semibold text-white shadow-[0_10px_20px_-10px_rgba(72,56,172,0.8)] transition-colors hover:bg-brand-strong"
+        className="h-12 w-full rounded-xl bg-brand text-sm font-semibold text-white shadow-[0_10px_20px_-10px_rgba(72,56,172,0.8)] transition-all duration-200 hover:bg-brand-strong active:scale-[0.98]"
       >
         Submit Request
       </button>

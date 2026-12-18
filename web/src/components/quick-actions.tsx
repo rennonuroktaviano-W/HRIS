@@ -32,13 +32,14 @@ export function QuickActions() {
   return (
     <div className="mt-5">
       <div className="grid grid-cols-4 gap-2">
-        {visible.map(({ href, label, icon: Icon }) => (
+        {visible.map(({ href, label, icon: Icon }, index) => (
           <Link
             key={href}
             href={href}
-            className="group flex flex-col items-center gap-2 text-center"
+            style={{ animationDelay: `${index * 40}ms` }}
+            className="group flex animate-scale-in flex-col items-center gap-2 text-center"
           >
-            <span className="grid h-14 w-14 place-items-center rounded-2xl bg-brand-soft text-brand transition-colors group-hover:bg-brand group-hover:text-white">
+            <span className="grid h-14 w-14 place-items-center rounded-2xl bg-brand-soft text-brand transition-all duration-200 group-hover:bg-brand group-hover:text-white group-active:scale-90">
               <Icon className="h-6 w-6" />
             </span>
             <span className="text-[11px] leading-tight text-ink">{label}</span>
@@ -51,7 +52,7 @@ export function QuickActions() {
           type="button"
           onClick={() => setExpanded((value) => !value)}
           aria-expanded={expanded}
-          className="mt-3 flex w-full items-center justify-center gap-1 rounded-xl border border-line bg-white py-2 text-xs font-medium text-brand transition-colors hover:bg-brand-soft"
+          className="mt-3 flex w-full items-center justify-center gap-1 rounded-xl border border-line bg-white py-2 text-xs font-medium text-brand transition-all duration-200 hover:bg-brand-soft active:scale-[0.98]"
         >
           {expanded ? "Show less" : `See all features (${actions.length})`}
           {expanded ? (

@@ -29,7 +29,7 @@ export default function PayslipPage() {
         }
       />
 
-      <div className="flex-1 px-5 pb-6">
+      <div className="flex-1 animate-fade-up px-5 pb-6">
         <div className="rounded-2xl border border-line bg-white p-4">
           <div className="flex items-start justify-between gap-3">
             <div>
@@ -39,7 +39,7 @@ export default function PayslipPage() {
             <button
               type="button"
               aria-label="Unduh slip Desember 2026"
-              className="grid h-9 w-9 place-items-center rounded-xl bg-brand-soft text-brand transition-colors hover:bg-brand hover:text-white"
+              className="grid h-9 w-9 place-items-center rounded-xl bg-brand-soft text-brand transition-all duration-200 hover:bg-brand hover:text-white active:scale-90"
             >
               <Download className="h-4 w-4" />
             </button>
@@ -87,7 +87,7 @@ export default function PayslipPage() {
                 <button
                   type="button"
                   aria-label={`Unduh slip ${item.month}`}
-                  className="text-brand transition-opacity hover:opacity-70"
+                  className="text-brand transition active:scale-90"
                 >
                   <Download className="h-4 w-4" />
                 </button>

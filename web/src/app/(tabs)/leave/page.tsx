@@ -6,8 +6,8 @@ export default function LeavePage() {
   return (
     <>
       <PageHeader title="Request Leave" backHref={null} />
-      <div className="flex-1 px-5 pb-8">
-        <div className="relative mx-auto grid h-24 w-24 place-items-center rounded-full bg-brand-soft text-brand">
+      <div className="flex-1 animate-fade-up px-5 pb-8">
+        <div className="relative mx-auto grid h-24 w-24 animate-scale-in place-items-center rounded-full bg-brand-soft text-brand">
           <CalendarDays className="h-11 w-11" />
           <span className="absolute -bottom-1 -right-1 grid h-9 w-9 place-items-center rounded-full bg-white text-brand shadow-sm ring-1 ring-brand-soft">
             <Clock className="h-5 w-5" />

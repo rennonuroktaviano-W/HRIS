@@ -20,7 +20,7 @@ export function StatCard({
   tone: Tone;
 }) {
   return (
-    <div className="flex items-center gap-3 rounded-2xl border border-line bg-white p-3">
+    <div className="flex items-center gap-3 rounded-2xl border border-line bg-white p-3 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm">
       <span
         className={`grid h-10 w-10 shrink-0 place-items-center rounded-full ${toneStyles[tone]}`}
       >

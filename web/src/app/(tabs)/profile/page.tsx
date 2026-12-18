@@ -19,7 +19,7 @@ const details = [
 
 export default function ProfilePage() {
   return (
-    <div className="flex flex-1 flex-col px-5 pb-6 pt-6">
+    <div className="flex flex-1 animate-fade-up flex-col px-5 pb-6 pt-6">
       <h1 className="text-[22px] font-bold">Profile</h1>
 
       <section className="mt-5 overflow-hidden rounded-2xl border border-line bg-white">
@@ -50,7 +50,7 @@ export default function ProfilePage() {
 
       <Link
         href="/"
-        className="mt-4 flex items-center gap-3 rounded-2xl border border-line bg-white p-3.5 text-danger transition-colors hover:bg-danger-soft"
+        className="mt-4 flex items-center gap-3 rounded-2xl border border-line bg-white p-3.5 text-danger transition-all duration-200 hover:bg-danger-soft active:scale-[0.99]"
       >
         <span className="grid h-10 w-10 place-items-center rounded-xl bg-danger-soft">
           <LogOut className="h-5 w-5" />

@@ -45,12 +45,12 @@ export default function ChatPage() {
         }
       />
 
-      <div className="flex-1 px-3 pb-6">
+      <div className="flex-1 animate-fade-up px-3 pb-6">
         <ul className="space-y-1">
           {threads.map((thread) => (
             <li
               key={thread.name}
-              className="flex items-center gap-3 rounded-2xl px-3 py-3 transition-colors hover:bg-brand-soft/60"
+              className="flex items-center gap-3 rounded-2xl px-3 py-3 transition-all duration-200 hover:bg-brand-soft/60 active:scale-[0.99]"
             >
               <Avatar name={thread.name} />
               <div className="min-w-0 flex-1">

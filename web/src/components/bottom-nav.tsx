@@ -24,11 +24,14 @@ export function BottomNav() {
               <Link
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`flex flex-col items-center gap-1 rounded-xl py-1 text-[11px] font-medium transition-colors ${
+                className={`flex flex-col items-center gap-1 rounded-xl py-1 text-[11px] font-medium transition active:scale-95 ${
                   active ? "text-brand" : "text-muted hover:text-ink"
                 }`}
               >
-                <Icon className="h-5 w-5" strokeWidth={active ? 2.4 : 2} />
+                <Icon
+                  className="h-5 w-5 transition-transform duration-200"
+                  strokeWidth={active ? 2.4 : 2}
+                />
                 {label}
               </Link>
             </li>

@@ -16,14 +16,14 @@ export default function AttendancePage() {
           <button
             type="button"
             aria-label="Pilih tanggal"
-            className="text-ink transition-colors hover:text-brand"
+            className="text-ink transition hover:text-brand active:scale-90"
           >
             <CalendarDays className="h-5 w-5" />
           </button>
         }
       />
 
-      <div className="flex-1 space-y-5 px-5 pb-6">
+      <div className="flex-1 animate-fade-up space-y-5 px-5 pb-6">
         <div className="rounded-2xl bg-[linear-gradient(135deg,#6a58d6,#4c3bb4)] p-4 text-white shadow-[0_14px_28px_-14px_rgba(72,56,172,0.8)]">
           <div className="flex items-start justify-between gap-3">
             <div>
@@ -50,7 +50,7 @@ export default function AttendancePage() {
           </p>
           <button
             type="button"
-            className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-brand/25 bg-brand-soft text-sm font-semibold text-brand transition-colors hover:bg-brand hover:text-white"
+            className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-brand/25 bg-brand-soft text-sm font-semibold text-brand transition-all duration-200 hover:bg-brand hover:text-white active:scale-[0.98]"
           >
             <Map className="h-4 w-4" />
             View Location

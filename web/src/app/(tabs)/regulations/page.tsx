@@ -12,15 +12,15 @@ export default function RegulationsPage() {
           <button
             type="button"
             aria-label="Cari peraturan"
-            className="text-ink transition-colors hover:text-brand"
+            className="text-ink transition hover:text-brand active:scale-90"
           >
             <Search className="h-5 w-5" />
           </button>
         }
       />
 
-      <div className="flex-1 px-5 pb-6">
-        <div className="relative overflow-hidden rounded-2xl bg-[linear-gradient(135deg,#3b2f72_0%,#6a58d6_60%,#8b7ae8_100%)] p-6 text-white">
+      <div className="flex-1 animate-fade-up px-5 pb-6">
+        <div className="relative animate-scale-in overflow-hidden rounded-2xl bg-[linear-gradient(135deg,#3b2f72_0%,#6a58d6_60%,#8b7ae8_100%)] p-6 text-white">
           <span
             aria-hidden
             className="absolute -right-6 -top-8 h-28 w-28 rounded-full bg-white/10"

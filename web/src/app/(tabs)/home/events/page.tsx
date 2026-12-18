@@ -6,7 +6,7 @@ function EventCard({ item }: { item: CompanyEvent }) {
   const Icon = isEvent ? CalendarDays : Megaphone;
 
   return (
-    <li className="rounded-2xl border border-line bg-white p-4">
+    <li className="rounded-2xl border border-line bg-white p-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm">
       <div className="flex items-start gap-3">
         <span
           className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${
@@ -44,7 +44,7 @@ export default function EventsPage() {
   const past = companyEvents.filter((item) => item.status === "past");
 
   return (
-    <div className="flex flex-1 flex-col px-5 pb-6 pt-6">
+    <div className="flex flex-1 animate-fade-up flex-col px-5 pb-6 pt-6">
       <h1 className="text-[22px] font-bold">Events &amp; Announcements</h1>
       <p className="mt-1 text-sm text-muted">
         Semua pengumuman dan agenda terbaru dari perusahaan.

@@ -28,7 +28,7 @@ export function RegulationFilter({
             type="button"
             onClick={() => setFilter(item)}
             aria-pressed={filter === item}
-            className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-medium transition-colors ${
+            className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-medium transition-all duration-200 active:scale-95 ${
               filter === item
                 ? "bg-brand text-white"
                 : "bg-white text-muted ring-1 ring-line hover:text-ink"
@@ -43,7 +43,7 @@ export function RegulationFilter({
         {visible.map((doc) => (
           <li
             key={doc.title}
-            className="flex items-center gap-3 rounded-2xl border border-line bg-white p-3"
+            className="flex animate-fade-in items-center gap-3 rounded-2xl border border-line bg-white p-3"
           >
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand">
               <FileText className="h-5 w-5" />
@@ -55,7 +55,7 @@ export function RegulationFilter({
             <button
               type="button"
               aria-label={`Unduh ${doc.title}`}
-              className="text-brand transition-opacity hover:opacity-70"
+              className="text-brand transition active:scale-90"
             >
               <Download className="h-4 w-4" />
             </button>

@@ -16,7 +16,7 @@ export function PageHeader({
         <Link
           href={backHref}
           aria-label="Kembali"
-          className="grid h-9 w-9 place-items-center rounded-full text-ink transition-colors hover:bg-brand-soft"
+          className="grid h-9 w-9 place-items-center rounded-full text-ink transition hover:bg-brand-soft active:scale-90"
         >
           <ChevronLeft className="h-5 w-5" />
         </Link>

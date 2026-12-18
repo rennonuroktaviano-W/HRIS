@@ -19,7 +19,7 @@ export default function HomePage() {
     companyEvents.find((item) => item.status === "upcoming") ?? companyEvents[0];
 
   return (
-    <div className="flex flex-1 flex-col px-5 pb-6 pt-6">
+    <div className="flex flex-1 animate-fade-up flex-col px-5 pb-6 pt-6">
       <header className="flex items-start justify-between gap-3">
         <div>
           <p className="text-sm text-muted">Good Morning,</p>
@@ -30,7 +30,7 @@ export default function HomePage() {
         <button
           type="button"
           aria-label="Notifikasi"
-          className="relative grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line bg-white"
+          className="relative grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line bg-white transition active:scale-90"
         >
           <Bell className="h-5 w-5" />
           <span className="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-danger ring-2 ring-white" />
@@ -53,7 +53,7 @@ export default function HomePage() {
         />
         <Link
           href="/home/events"
-          className="flex items-center gap-3 rounded-2xl border border-line bg-white p-4 transition-colors hover:bg-brand-softer"
+          className="flex items-center gap-3 rounded-2xl border border-line bg-white p-4 transition-all duration-200 hover:bg-brand-softer active:scale-[0.99]"
         >
           <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand">
             <CalendarDays className="h-5 w-5" />
