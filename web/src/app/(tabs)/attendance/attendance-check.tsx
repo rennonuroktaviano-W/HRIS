@@ -7,7 +7,7 @@ import {
   Fingerprint,
   LogIn,
   LogOut,
-  Upload,
+  RefreshCw,
   X,
 } from "lucide-react";
 
@@ -30,6 +30,7 @@ export function AttendanceCheck() {
   const [today, setToday] = useState<string | null>(null);
   const [cameraReady, setCameraReady] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
+  const [cameraKey, setCameraKey] = useState(0);
   const [progress, setProgress] = useState(0);
   const [verified, setVerified] = useState(false);
 
@@ -66,30 +67,57 @@ export function AttendanceCheck() {
   useEffect(() => {
     if (step !== "camera") return;
     let stream: MediaStream | null = null;
+    let cancelled = false;
 
-    const mediaDevices = navigator.mediaDevices;
-    if (!mediaDevices?.getUserMedia) return;
+    if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) return;
 
-    mediaDevices
-      .getUserMedia({ video: { facingMode: "user" }, audio: false })
-      .then((media) => {
-        stream = media;
-        if (videoRef.current) {
-          videoRef.current.srcObject = media;
-          videoRef.current.play().catch(() => undefined);
-          setCameraReady(true);
-        }
-      })
-      .catch(() =>
-        setCameraError(
-          "Kamera tidak bisa diakses. Unggah foto sebagai gantinya.",
-        ),
+    const attach = (media: MediaStream) => {
+      stream = media;
+      const video = videoRef.current;
+      if (!video || cancelled) return;
+      video.srcObject = media;
+      video.play().catch(() => undefined);
+      setCameraError(null);
+    };
+
+    const watchdog = setTimeout(() => {
+      if (cancelled) return;
+      setCameraError((current) =>
+        current ??
+        "Kamera belum merespons. Pastikan izin kamera diizinkan di browser, lalu klik Coba lagi.",
       );
+    }, 8000);
+
+    navigator.mediaDevices
+      .getUserMedia({ video: { facingMode: "user" }, audio: false })
+      .then(attach)
+      .catch((error: DOMException) => {
+        if (cancelled) return;
+        if (error.name === "OverconstrainedError") {
+          navigator.mediaDevices
+            .getUserMedia({ video: true, audio: false })
+            .then(attach)
+            .catch(() => setCameraError("Kamera tidak bisa diakses."));
+          return;
+        }
+        const messages: Record<string, string> = {
+          NotAllowedError:
+            "Izin kamera ditolak. Izinkan akses kamera di browser lalu coba lagi.",
+          NotFoundError: "Kamera tidak ditemukan di perangkat ini.",
+          NotReadableError: "Kamera sedang dipakai aplikasi lain.",
+          SecurityError: "Kamera diblokir oleh browser.",
+        };
+        setCameraError(
+          messages[error.name] ?? "Kamera tidak bisa diakses. Coba lagi.",
+        );
+      });
 
     return () => {
+      cancelled = true;
+      clearTimeout(watchdog);
       stream?.getTracks().forEach((track) => track.stop());
     };
-  }, [step]);
+  }, [step, cameraKey]);
 
   function start(type: "in" | "out") {
     setPending(type);
@@ -98,10 +126,13 @@ export function AttendanceCheck() {
     setVerified(false);
     setCameraReady(false);
     setCameraError(
-      !navigator.mediaDevices?.getUserMedia
-        ? "Kamera tidak didukung browser ini. Unggah foto sebagai gantinya."
-        : null,
+      !window.isSecureContext
+        ? "Kamera hanya bisa dibuka lewat localhost atau HTTPS."
+        : !navigator.mediaDevices?.getUserMedia
+          ? "Kamera tidak didukung browser ini."
+          : null,
     );
+    setCameraKey((key) => key + 1);
     setStep("camera");
   }
 
@@ -120,17 +151,6 @@ export function AttendanceCheck() {
     canvas.getContext("2d")?.drawImage(video, 0, 0, canvas.width, canvas.height);
     setPhoto(canvas.toDataURL("image/jpeg", 0.8));
     setStep("fingerprint");
-  }
-
-  function handleUpload(event: React.ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      setPhoto(String(reader.result));
-      setStep("fingerprint");
-    };
-    reader.readAsDataURL(file);
   }
 
   function complete() {
@@ -307,8 +327,10 @@ export function AttendanceCheck() {
                 <div className="relative mt-4 overflow-hidden rounded-2xl bg-ink/5">
                   <video
                     ref={videoRef}
+                    autoPlay
                     playsInline
                     muted
+                    onLoadedMetadata={() => setCameraReady(true)}
                     className="aspect-[4/3] w-full object-cover"
                   />
                   {!cameraReady && (
@@ -326,16 +348,22 @@ export function AttendanceCheck() {
                   <Camera className="h-4 w-4" />
                   Ambil Foto
                 </button>
-                <label className="mt-2 flex h-10 cursor-pointer items-center justify-center gap-2 rounded-xl border border-line text-xs font-medium text-brand transition hover:bg-brand-soft">
-                  <Upload className="h-4 w-4" />
-                  Unggah foto
-                  <input
-                    type="file"
-                    accept="image/*"
-                    onChange={handleUpload}
-                    className="sr-only"
-                  />
-                </label>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCameraReady(false);
+                    setCameraError(
+                      !window.isSecureContext
+                        ? "Kamera hanya bisa dibuka lewat localhost atau HTTPS."
+                        : null,
+                    );
+                    setCameraKey((key) => key + 1);
+                  }}
+                  className="mt-2 flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-line text-xs font-medium text-brand transition hover:bg-brand-soft active:scale-[0.99]"
+                >
+                  <RefreshCw className="h-4 w-4" />
+                  Coba lagi kamera
+                </button>
               </>
             )}
 
