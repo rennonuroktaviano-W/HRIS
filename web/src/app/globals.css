@@ -2,14 +2,14 @@
 
 @theme inline {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --color-brand: #5b4bc6;
   --color-brand-strong: #4838ac;
   --color-brand-soft: #ece9fb;
   --color-brand-softer: #f5f3fd;
   --color-ink: #1d2233;
-  --color-muted: #7c8295;
+  --color-muted: #5f6678;
   --color-line: #ece9f4;
   --color-success: #22c55e;
   --color-success-soft: #e9f9f0;
