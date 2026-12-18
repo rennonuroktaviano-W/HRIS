@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   Bell,
   CalendarClock,
@@ -11,8 +12,12 @@ import {
 import { QuickActions } from "@/components/quick-actions";
 import { SectionHeader } from "@/components/section-header";
 import { StatCard } from "@/components/stat-card";
+import { companyEvents } from "@/lib/events";
 
 export default function HomePage() {
+  const nextEvent =
+    companyEvents.find((item) => item.status === "upcoming") ?? companyEvents[0];
+
   return (
     <div className="flex flex-1 flex-col px-5 pb-6 pt-6">
       <header className="flex items-start justify-between gap-3">
@@ -38,20 +43,27 @@ export default function HomePage() {
         <SectionHeader
           title="Upcoming Events"
           action={
-            <span className="flex items-center gap-0.5 text-xs font-medium text-brand">
+            <Link
+              href="/home/events"
+              className="flex items-center gap-0.5 text-xs font-medium text-brand transition-opacity hover:opacity-70"
+            >
               See All <ChevronRight className="h-3 w-3" />
-            </span>
+            </Link>
           }
         />
-        <div className="flex items-center gap-3 rounded-2xl border border-line bg-white p-4">
+        <Link
+          href="/home/events"
+          className="flex items-center gap-3 rounded-2xl border border-line bg-white p-4 transition-colors hover:bg-brand-softer"
+        >
           <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-soft text-brand">
             <CalendarDays className="h-5 w-5" />
           </span>
           <div className="min-w-0">
-            <p className="text-sm font-semibold">Performance Review</p>
-            <p className="text-xs text-muted">Dec 20, 2026</p>
+            <p className="truncate text-sm font-semibold">{nextEvent.title}</p>
+            <p className="text-xs text-muted">{nextEvent.date}</p>
           </div>
-        </div>
+          <ChevronRight className="ml-auto h-4 w-4 shrink-0 text-muted" />
+        </Link>
       </div>
 
       <div className="mt-6">
