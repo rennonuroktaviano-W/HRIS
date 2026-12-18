@@ -5,7 +5,7 @@ import { LeaveForm } from "./leave-form";
 export default function LeavePage() {
   return (
     <>
-      <PageHeader title="Request Leave" />
+      <PageHeader title="Request Leave" backHref={null} />
       <div className="flex-1 px-5 pb-8">
         <div className="relative mx-auto grid h-24 w-24 place-items-center rounded-full bg-brand-soft text-brand">
           <CalendarDays className="h-11 w-11" />
