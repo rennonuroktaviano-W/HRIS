@@ -13,26 +13,53 @@ const items = [
 
 export function BottomNav() {
   const pathname = usePathname();
+  const activeIndex = Math.max(
+    0,
+    items.findIndex(
+      ({ href }) => pathname === href || pathname.startsWith(`${href}/`),
+    ),
+  );
 
   return (
     <nav className="sticky bottom-0 z-20 border-t border-line bg-white/95 px-2 pb-[max(env(safe-area-inset-bottom),8px)] pt-2 backdrop-blur">
-      <ul className="grid grid-cols-4">
+      <ul className="relative grid grid-cols-4">
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-y-0 left-0 w-1/4 px-1 transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]"
+          style={{ transform: `translateX(${activeIndex * 100}%)` }}
+        >
+          <span className="block h-full w-full rounded-2xl bg-brand-soft" />
+        </span>
+
         {items.map(({ href, label, icon: Icon }) => {
           const active = pathname === href || pathname.startsWith(`${href}/`);
           return (
-            <li key={href}>
+            <li key={href} className="relative z-10">
               <Link
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`flex flex-col items-center gap-1 rounded-xl py-1 text-[11px] font-medium transition active:scale-95 ${
+                className={`flex flex-col items-center gap-1 rounded-xl py-1 text-[11px] font-medium transition-all duration-200 active:scale-90 ${
                   active ? "text-brand" : "text-muted hover:text-ink"
                 }`}
               >
-                <Icon
-                  className="h-5 w-5 transition-transform duration-200"
-                  strokeWidth={active ? 2.4 : 2}
-                />
-                {label}
+                <span
+                  key={active ? pathname : undefined}
+                  className={`grid place-items-center ${
+                    active ? "animate-nav-pop" : ""
+                  }`}
+                >
+                  <Icon
+                    className="h-5 w-5 transition-transform duration-200"
+                    strokeWidth={active ? 2.4 : 2}
+                  />
+                </span>
+                <span
+                  className={`transition-all duration-300 ${
+                    active ? "font-semibold" : ""
+                  }`}
+                >
+                  {label}
+                </span>
               </Link>
             </li>
           );
