@@ -21,7 +21,7 @@ export function BottomNav() {
   );
 
   return (
-    <nav className="sticky bottom-0 z-20 border-t border-line bg-white/95 px-2 pb-[max(env(safe-area-inset-bottom),8px)] pt-2 backdrop-blur">
+    <nav className="sticky bottom-3 z-20 mx-3 mb-3 mt-2 rounded-2xl border border-line/80 bg-white/90 px-2 py-2 shadow-[0_18px_40px_-18px_rgba(72,56,172,0.55)] backdrop-blur-md">
       <ul className="relative grid grid-cols-4">
         <span
           aria-hidden
