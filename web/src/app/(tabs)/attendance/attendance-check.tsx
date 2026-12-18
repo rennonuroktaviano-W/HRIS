@@ -280,7 +280,7 @@ export function AttendanceCheck() {
       </div>
 
       {step !== "idle" && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center">
+        <div className="fixed inset-0 z-50 m-0 flex items-end justify-center">
           <div
             aria-hidden
             onClick={close}
@@ -290,8 +290,12 @@ export function AttendanceCheck() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="attendance-dialog-title"
-            className="relative w-full max-w-[430px] animate-fade-up rounded-t-3xl bg-white p-5 pb-7 sm:rounded-3xl"
+            className="relative max-h-[92dvh] w-full max-w-[430px] animate-fade-up overflow-y-auto rounded-t-3xl bg-white p-5 pb-7"
           >
+            <span
+              aria-hidden
+              className="mx-auto mb-3 block h-1 w-10 rounded-full bg-line"
+            />
             <div className="flex items-center justify-between">
               <h2
                 id="attendance-dialog-title"
@@ -387,27 +391,27 @@ export function AttendanceCheck() {
                     }
                   }}
                   onKeyUp={cancelHold}
-                  className="mx-auto grid h-36 w-36 touch-none select-none place-items-center rounded-full transition-transform active:scale-95"
+                  className="mx-auto grid h-24 w-24 touch-none select-none place-items-center rounded-full transition-transform active:scale-95"
                   style={{
                     background: `conic-gradient(#5b4bc6 ${progress}%, #ece9fb 0)`,
                   }}
                 >
-                  <div className="grid h-32 w-32 place-items-center rounded-full bg-white">
+                  <div className="grid h-20 w-20 place-items-center rounded-full bg-white">
                     {verified ? (
                       <Check
-                        className="h-14 w-14 animate-scale-in text-success"
+                        className="h-8 w-8 animate-scale-in text-success"
                         strokeWidth={2.5}
                       />
                     ) : (
                       <Fingerprint
-                        className={`h-14 w-14 transition-colors ${
+                        className={`h-8 w-8 transition-colors ${
                           progress > 0 ? "text-brand" : "text-muted"
                         }`}
                       />
                     )}
                   </div>
                 </div>
-                <p className="mt-4 text-xs font-medium text-muted">
+                <p className="mt-3 text-xs font-medium text-muted">
                   {verified
                     ? "Sidik jari terverifikasi"
                     : progress > 0
